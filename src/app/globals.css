@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #FFFDF7;
+  --amber-warm: #D97706;
+  --amber-soft: #FDE68A;
+  --earth-300: #C9973A;
+  --earth-500: #7C5210;
+  --dark-900: #1C1208;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--dark-900);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8E7;
+}
+::-webkit-scrollbar-thumb {
+  background: #E8C98A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C9973A;
+}
+
+/* Horizontal product scroll */
+.products-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #E8C98A #FFF8E7;
+  -webkit-overflow-scrolling: touch;
+}
+
+.products-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+/* Three.js canvas */
+canvas {
+  display: block;
+  outline: none;
+}
+
+/* Shimmer loading effect */
+.shimmer {
+  background: linear-gradient(90deg, #FFF0CC 25%, #FFF8E7 50%, #FFF0CC 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-amber-600 hover:bg-amber-700 text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-300 shadow-warm hover:shadow-warm-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-amber-600 text-amber-700 hover:bg-amber-50 font-semibold px-8 py-3.5 rounded-full transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .section-title {
+    @apply font-serif text-4xl md:text-5xl font-bold text-earth-600 leading-tight;
+  }
+
+  .section-subtitle {
+    @apply text-earth-400 text-lg font-medium tracking-wide uppercase;
+  }
+}
